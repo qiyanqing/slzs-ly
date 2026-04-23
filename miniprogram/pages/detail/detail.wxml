@@ -1,0 +1,50 @@
+<!--pages/detail/detail.wxml-->
+<view class="container">
+  <!-- 商品图片 -->
+  <view class="image-section">
+    <image class="product-image" src="{{giftInfo.image_url}}" mode="aspectFill"></image>
+  </view>
+
+  <!-- 商品信息 -->
+  <view class="info-section card">
+    <view class="product-header">
+      <text class="product-name">{{giftInfo.name}}</text>
+      <text class="product-price">¥{{giftInfo.price}}</text>
+    </view>
+    <view class="product-meta">
+      <text class="product-platform">{{giftInfo.platform}}</text>
+    </view>
+  </view>
+
+  <!-- 推荐理由 -->
+  <view class="reason-section card" wx:if="{{giftInfo.reason}}">
+    <view class="section-title">推荐心声</view>
+    <text class="reason-text">{{giftInfo.reason}}</text>
+  </view>
+
+  <!-- 送礼对象 -->
+  <view class="recipient-section card" wx:if="{{recipient}}">
+    <view class="section-title">关于TA</view>
+    <view class="recipient-info">
+      <image class="recipient-avatar" src="{{recipient.avatar}}" mode="aspectFill"></image>
+      <text class="recipient-name">{{recipient.name}}</text>
+      <text class="recipient-relationship">{{recipient.relationship}}</text>
+    </view>
+  </view>
+
+  <!-- 场景 -->
+  <view class="occasion-section card" wx:if="{{giftInfo.occasion}}">
+    <view class="section-title">缘由</view>
+    <text class="occasion-text">{{giftInfo.occasion}}</text>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="footer">
+    <button class="btn share-btn" bindtap="onShare">
+      分享
+    </button>
+    <button class="btn buy-btn" bindtap="onBuy">
+      去看看
+    </button>
+  </view>
+</view>

@@ -1,0 +1,94 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 首页头部 -->
+  <view class="home-header">
+    <!-- 用户问候区 -->
+    <view class="header-greeting">
+      <view class="user-info">
+        <image class="user-avatar" src="{{userInfo.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill" />
+        <text class="greet-hello">{{greeting}}</text>
+      </view>
+      <text class="header-date">{{todayDate}}</text>
+    </view>
+    <!-- 最近期待（轮播最近3个） -->
+    <view class="upcoming-strip" wx:if="{{upcomingDays.length > 0}}">
+      <swiper
+        class="strip-swiper"
+        autoplay="{{upcomingDays.length > 1}}"
+        interval="{{3000}}"
+        circular="{{true}}"
+        current="{{currentUpcoming}}"
+        bindchange="onUpcomingSwiperChange">
+        <swiper-item wx:for="{{upcomingDays}}" wx:key="id" wx:for-item="item">
+          <view class="strip-inner" bindtap="onUpcomingDayClick" data-item="{{item}}">
+            <view class="strip-avatar-wrap">
+              <image class="strip-avatar" src="{{item.personAvatar || '/images/default-avatar.png'}}" mode="aspectFill" />
+              <text class="strip-avatar-badge">{{item.marker}}</text>
+            </view>
+            <view class="strip-content">
+              <text class="strip-name">{{item.personName}}的{{item.dateType}}</text>
+              <text class="strip-date">{{item.dateStr}}</text>
+            </view>
+            <view class="strip-countdown {{item.daysLeft <= 7 ? 'urgent' : ''}}">
+              <text class="cd-num">{{item.daysLeft}}</text>
+              <text class="cd-unit">天</text>
+            </view>
+          </view>
+        </swiper-item>
+      </swiper>
+      <!-- 圆点指示器（卡片内部右下角） -->
+      <view class="strip-dots" wx:if="{{upcomingDays.length > 1}}">
+        <view class="strip-dot {{currentUpcoming === index ? 'active' : ''}}" wx:for="{{upcomingDays}}" wx:key="index"></view>
+      </view>
+    </view>
+    <!-- 空状态引导 -->
+    <view class="upcoming-strip empty" wx:else>
+      <view class="strip-inner" bindtap="onSuggestionClick">
+        <text class="strip-emoji">✨</text>
+        <text class="strip-hint">记下牵挂，不错过每个重要时刻</text>
+        <text class="strip-go">开始 ›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 滚动周视图日历 -->
+  <view class="calendar-section">
+    <view class="calendar-header">
+      <text class="calendar-title">📆 日历</text>
+      <view class="calendar-settings">
+        <view class="setting-tag {{showLunar ? 'active' : ''}}" bindtap="onToggleLunar">农历</view>
+        <view class="setting-tag {{showHoliday ? 'active' : ''}}" bindtap="onToggleHoliday">节假日</view>
+      </view>
+    </view>
+    <week-calendar
+      userDates="{{userDates}}"
+      showLunar="{{showLunar}}"
+      showHoliday="{{showHoliday}}"
+      showSolarTerm="{{false}}"
+      bind:dateclick="onDateClick" />
+  </view>
+
+  <!-- 智能建议模块 -->
+  <view class="suggestion-section" wx:if="{{suggestion}}">
+    <view class="suggestion-card">
+      <view class="suggestion-header">
+        <text class="suggestion-icon">🎯</text>
+        <text class="suggestion-title">今日建议</text>
+      </view>
+      <text class="suggestion-text">{{suggestion.text}}</text>
+      <view class="suggestion-action" bindtap="onSuggestionClick">
+        <text>{{suggestion.actionText}}</text>
+        <text class="action-arrow">→</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 底部弹出操作菜单 -->
+<action-sheet-popup
+  show="{{showActionSheet}}"
+  title="{{actionSheetTitle}}"
+  dateInfo="{{actionDateInfo}}"
+  actions="{{actionSheetActions}}"
+  bind:action="onActionSheetAction"
+  bind:close="onCloseActionSheet" />

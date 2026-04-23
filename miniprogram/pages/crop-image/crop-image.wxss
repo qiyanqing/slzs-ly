@@ -1,0 +1,193 @@
+/* pages/crop-image/crop-image.wxss */
+.crop-container {
+  width: 100vw;
+  height: 100vh;
+  background-color: #1A1410;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 裁剪区域 */
+.crop-area {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.crop-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* 裁剪框遮罩 */
+.crop-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.crop-mask-top,
+.crop-mask-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background-color: rgba(26, 20, 16, 0.75);
+}
+
+/* 裁剪框在中间偏上的位置 */
+.crop-mask-top {
+  top: 0;
+  height: calc(50% - 330rpx);
+}
+
+.crop-mask-bottom {
+  bottom: 0;
+  height: calc(50% - 170rpx);
+}
+
+.crop-mask-middle {
+  position: absolute;
+  top: calc(50% - 330rpx);
+  bottom: calc(50% - 170rpx);
+  left: 0;
+  right: 0;
+  display: flex;
+}
+
+.crop-mask-left,
+.crop-mask-right {
+  flex: 1;
+  background-color: rgba(26, 20, 16, 0.75);
+}
+
+/* 裁剪框 */
+.crop-box {
+  width: 500rpx;
+  height: 500rpx;
+  position: relative;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 0 2rpx rgba(232, 131, 107, 0.6),
+              0 0 40rpx rgba(232, 131, 107, 0.15);
+}
+
+/* 裁剪框边框 */
+.crop-border-top,
+.crop-border-right,
+.crop-border-bottom,
+.crop-border-left {
+  position: absolute;
+  background-color: #E8836B;
+}
+
+.crop-border-top {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2rpx;
+}
+
+.crop-border-right {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 2rpx;
+}
+
+.crop-border-bottom {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2rpx;
+}
+
+.crop-border-left {
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 2rpx;
+}
+
+/* 操作提示 */
+.crop-tips {
+  text-align: center;
+  padding: 20rpx;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.crop-tips text {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* 控制按钮 */
+.crop-controls {
+  display: flex;
+  justify-content: center;
+  gap: 60rpx;
+  padding: 30rpx;
+  background-color: #1A1410;
+}
+
+.control-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  transition: transform 0.2s ease;
+}
+
+.control-item:active {
+  transform: scale(0.92);
+}
+
+.control-icon {
+  font-size: 48rpx;
+}
+
+.control-label {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* 底部按钮 */
+.crop-footer {
+  display: flex;
+  gap: 20rpx;
+  padding: 30rpx;
+  background-color: #1A1410;
+  padding-bottom: calc(30rpx + env(safe-area-inset-bottom));
+}
+
+.footer-btn {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: 24rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.cancel-btn {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.confirm-btn {
+  background: linear-gradient(135deg, #E8836B, #E8A87C);
+  color: white;
+  box-shadow: 0 4rpx 16rpx rgba(232, 131, 107, 0.3);
+}
+
+.confirm-btn:active {
+  transform: scale(0.97);
+  box-shadow: 0 2rpx 8rpx rgba(232, 131, 107, 0.2);
+}

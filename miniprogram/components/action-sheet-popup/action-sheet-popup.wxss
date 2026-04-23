@@ -1,0 +1,210 @@
+/* components/action-sheet-popup/action-sheet-popup.wxss */
+
+.action-sheet-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+}
+
+/* 遮罩层 */
+.popup-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(61, 48, 41, 0.4);
+  animation: popupFadeIn 0.35s ease;
+}
+
+@keyframes popupFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 弹窗内容 */
+.popup-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #FFFDF9;
+  border-radius: 32rpx 32rpx 0 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  animation: popupSlideUp 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+@keyframes popupSlideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+/* 标题区域 */
+.popup-header {
+  position: relative;
+  padding: 32rpx;
+  border-bottom: 1rpx solid #F5EDE4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.popup-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #3D3029;
+}
+
+.popup-close {
+  position: absolute;
+  right: 32rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.popup-close:active {
+  transform: translateY(-50%) scale(0.9);
+}
+
+.close-icon {
+  font-size: 56rpx;
+  color: #A39589;
+  line-height: 1;
+}
+
+/* 日期信息 */
+.date-info {
+  padding: 32rpx;
+  background: linear-gradient(135deg, #FFF0E8 0%, #FFE0CC 100%);
+  margin: 24rpx;
+  border-radius: 24rpx;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4rpx 16rpx rgba(232, 131, 107, 0.08);
+}
+
+.date-info::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3rpx;
+  background: linear-gradient(90deg, #E8836B, #E8A87C, #E8C170);
+}
+
+.date-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.date-icon {
+  font-size: 48rpx;
+  margin-right: 16rpx;
+}
+
+.date-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.date-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #3D3029;
+  margin-bottom: 4rpx;
+}
+
+.date-subtitle {
+  font-size: 24rpx;
+  color: #6B5D52;
+}
+
+.date-countdown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16rpx;
+  background-color: rgba(255, 255, 255, 0.6);
+  border-radius: 20rpx;
+  margin-top: 16rpx;
+}
+
+.countdown-text {
+  font-size: 24rpx;
+  color: #6B5D52;
+}
+
+.countdown-days {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #E8836B;
+  margin: 0 8rpx;
+}
+
+/* 操作列表 */
+.action-list {
+  padding: 0 24rpx 24rpx;
+}
+
+.action-item {
+  display: flex;
+  align-items: center;
+  padding: 32rpx 24rpx;
+  background-color: #F5EDE4;
+  border-radius: 24rpx;
+  margin-bottom: 16rpx;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.action-item:active {
+  background-color: #E8DFD5;
+  transform: scale(0.98);
+}
+
+.action-icon {
+  font-size: 40rpx;
+  margin-right: 16rpx;
+}
+
+.action-name {
+  flex: 1;
+  font-size: 30rpx;
+  color: #3D3029;
+}
+
+.action-arrow {
+  font-size: 32rpx;
+  color: #A39589;
+}
+
+/* 取消按钮 */
+.cancel-btn {
+  margin: 0 24rpx 24rpx;
+  padding: 28rpx;
+  text-align: center;
+  background-color: white;
+  border: 2rpx solid #E8DFD5;
+  border-radius: 24rpx;
+  font-size: 30rpx;
+  color: #6B5D52;
+  transition: all 0.3s ease;
+}
+
+.cancel-btn:active {
+  background-color: #F5EDE4;
+  transform: scale(0.98);
+}

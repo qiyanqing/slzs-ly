@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "stepper-form": "/components/stepper-form/stepper-form"
+  },
+  "navigationBarTitleText": "礼遇"
+}

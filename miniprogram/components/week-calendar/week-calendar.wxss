@@ -1,0 +1,230 @@
+/* components/week-calendar/week-calendar.wxss */
+
+.week-calendar {
+  background-color: white;
+  border-radius: 28rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(180, 140, 100, 0.05),
+              0 8rpx 24rpx rgba(180, 140, 100, 0.06);
+  border: 1rpx solid rgba(232, 168, 124, 0.06);
+}
+
+/* 当前月份显示 */
+.current-month-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.month-text {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #E8836B;
+  letter-spacing: 2rpx;
+}
+
+/* 月份导航按钮 */
+.month-nav-btn {
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: #F5EDE4;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.month-nav-btn:active {
+  background-color: #E8DFD5;
+  transform: scale(0.88);
+}
+
+.nav-arrow {
+  font-size: 36rpx;
+  color: #6B5D52;
+  font-weight: 300;
+  line-height: 1;
+}
+
+/* 回到今天 */
+.today-btn {
+  text-align: center;
+  padding: 8rpx 0;
+  margin-bottom: 12rpx;
+}
+
+.today-btn text {
+  font-size: 24rpx;
+  color: #E8836B;
+  padding: 4rpx 16rpx;
+  border-bottom: 2rpx solid rgba(232, 131, 107, 0.3);
+}
+
+/* 星期标题 */
+.weekday-header {
+  display: flex;
+  justify-content: space-around;
+  padding: 14rpx 0;
+  background-color: #F5EDE4;
+  border-radius: 16rpx;
+  margin-bottom: 14rpx;
+}
+
+.weekday-item {
+  font-size: 24rpx;
+  color: #A39589;
+  text-align: center;
+  flex: 1;
+  font-weight: 500;
+}
+
+/* 周容器 */
+.weeks-container {
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+/* 周行 */
+.week-row {
+  margin-bottom: 10rpx;
+}
+
+.week-row:last-child {
+  margin-bottom: 0;
+}
+
+/* 日期行 */
+.days-row {
+  display: flex;
+  justify-content: space-around;
+}
+
+/* 日期格子 */
+.day-item {
+  position: relative;
+  width: 84rpx;
+  height: 100rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18rpx;
+  background-color: #F5EDE4;
+  margin: 0 3rpx;
+  transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  padding: 8rpx 0;
+  box-sizing: border-box;
+}
+
+.day-item:active {
+  transform: scale(0.92);
+  background-color: #E8DFD5;
+}
+
+/* 今天的日期 */
+.day-item.today {
+  border: 2rpx dashed #E8836B;
+  background-color: rgba(232, 131, 107, 0.08);
+  animation: todayPulse 3s ease-in-out infinite;
+}
+
+@keyframes todayPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(232, 131, 107, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 0 8rpx rgba(232, 131, 107, 0);
+  }
+}
+
+/* 有生日的日期 */
+.day-item.has-birthday {
+  background: linear-gradient(135deg, #FFF0E8 0%, #FFDBC8 100%);
+  box-shadow: 0 2rpx 8rpx rgba(232, 131, 107, 0.1);
+}
+
+/* 有纪念日的日期 */
+.day-item.has-anniversary {
+  background: linear-gradient(135deg, #FFF5E6 0%, #FFE8CC 100%);
+  box-shadow: 0 2rpx 8rpx rgba(232, 193, 112, 0.1);
+}
+
+/* 不同月份的日期（淡色显示） */
+.day-item.different-month {
+  opacity: 0.45;
+}
+
+/* 节假日 */
+.day-item.is-holiday {
+  background: linear-gradient(135deg, #FFF9E6 0%, #FFE8B3 100%);
+}
+
+/* 日期数字 */
+.day-date {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #3D3029;
+  line-height: 1.3;
+}
+
+/* 不同月份的日期 */
+.day-item.different-month .day-date {
+  color: #A39589;
+  font-weight: 400;
+}
+
+/* 节假日的日期 */
+.day-item.is-holiday .day-date {
+  color: #B45309;
+}
+
+/* 今天的日期 */
+.day-item.today .day-date {
+  color: #E8836B;
+  font-weight: 700;
+}
+
+/* 每月首日特殊样式 */
+.day-item.month-first-day .day-date {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #E8836B;
+}
+
+/* 农历/节假日文字 */
+.lunar-text {
+  font-size: 18rpx;
+  color: #A39589;
+  margin-top: 2rpx;
+  font-weight: 400;
+}
+
+.lunar-text.holiday-text {
+  color: #D97706;
+  font-weight: 500;
+}
+
+/* 标记 */
+.day-markers {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 4rpx;
+}
+
+.marker {
+  font-size: 24rpx;
+  line-height: 1;
+}
+
+/* 加载更多 */
+.loading-more {
+  text-align: center;
+  padding: 32rpx 0;
+  color: #A39589;
+  font-size: 24rpx;
+}

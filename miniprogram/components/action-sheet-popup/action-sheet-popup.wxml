@@ -1,0 +1,50 @@
+<!--components/action-sheet-popup/action-sheet-popup.wxml-->
+<view class="action-sheet-popup" wx:if="{{show}}">
+  <!-- 遮罩层 -->
+  <view class="popup-mask" bindtap="onClose" catchtouchmove="stopPropagation"></view>
+
+  <!-- 弹窗内容 -->
+  <view class="popup-content" catchtap="stopPropagation">
+    <!-- 标题区域 -->
+    <view class="popup-header" wx:if="{{title}}">
+      <text class="popup-title">{{title}}</text>
+      <view class="popup-close" bindtap="onClose">
+        <text class="close-icon">×</text>
+      </view>
+    </view>
+
+    <!-- 日期信息（如果有） -->
+    <view class="date-info" wx:if="{{dateInfo}}">
+      <view class="date-header">
+        <text class="date-icon">{{dateInfo.marker}}</text>
+        <view class="date-details">
+          <text class="date-title">{{dateInfo.dateStr}}</text>
+          <text class="date-subtitle">{{dateInfo.personName}} · {{dateInfo.dateType}}</text>
+        </view>
+      </view>
+      <view class="date-countdown" wx:if="{{dateInfo.daysLeft !== undefined}}">
+        <text class="countdown-text">距离还有</text>
+        <text class="countdown-days">{{dateInfo.daysLeft}}</text>
+        <text class="countdown-text">天</text>
+      </view>
+    </view>
+
+    <!-- 操作按钮列表 -->
+    <view class="action-list">
+      <view
+        class="action-item"
+        wx:for="{{actions}}"
+        wx:key="name"
+        bindtap="onActionClick"
+        data-action="{{item.action}}">
+        <text class="action-name">{{item.name}}</text>
+        <text class="action-arrow" wx:if="{{item.arrow}}">›</text>
+      </view>
+    </view>
+
+    <!-- 取消按钮 -->
+    <view class="cancel-btn" bindtap="onClose">
+      <text>取消</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,47 @@
+<!--components/week-calendar/week-calendar.wxml-->
+<view class="week-calendar">
+  <!-- 当前月份显示 -->
+  <view class="current-month-display">
+    <view class="month-nav-btn" bindtap="onPrevMonth">
+      <text class="nav-arrow">‹</text>
+    </view>
+    <text class="month-text">{{currentYear}}年{{currentMonth}}月</text>
+    <view class="month-nav-btn" bindtap="onNextMonth">
+      <text class="nav-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 回到今天 -->
+  <view class="today-btn" wx:if="{{!isCurrentMonth}}" bindtap="onGoToday">
+    <text>回到今天</text>
+  </view>
+
+  <!-- 星期标题 -->
+  <view class="weekday-header">
+    <text class="weekday-item" wx:for="{{weekDays}}" wx:key="*this">{{item}}</text>
+  </view>
+
+  <!-- 周列表 -->
+  <view class="weeks-container">
+    <view class="week-row" wx:for="{{weeks}}" wx:key="index">
+      <!-- 日期格子 -->
+      <view class="days-row">
+        <view
+          class="day-item {{date.isToday ? 'today' : ''}} {{date.hasBirthday ? 'has-birthday' : ''}} {{date.hasAnniversary ? 'has-anniversary' : ''}} {{date.month !== currentMonth ? 'different-month' : ''}} {{date.holidayInfo ? 'is-holiday' : ''}} {{date.day === 1 ? 'month-first-day' : ''}}"
+          wx:for="{{item.dates}}"
+          wx:for-item="date"
+          wx:key="dateStr"
+          bindtap="onDateClick"
+          data-date="{{date}}"
+          data-eventdata="{{date.eventData}}">
+          <text class="day-date">{{date.day === 1 ? date.month + '.' + date.day : date.day}}</text>
+          <text class="lunar-text {{date.holidayInfo ? 'holiday-text' : ''}}" wx:if="{{date.lunarText || date.holidayInfo}}">{{date.holidayInfo ? date.holidayInfo.name : date.lunarText}}</text>
+          <view class="day-markers">
+            <text class="marker birthday" wx:if="{{date.hasBirthday}}">🎂</text>
+            <text class="marker anniversary" wx:if="{{date.hasAnniversary}}">❤️</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

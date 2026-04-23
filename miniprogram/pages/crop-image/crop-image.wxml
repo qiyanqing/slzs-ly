@@ -1,0 +1,53 @@
+<!--pages/crop-image/crop-image.wxml-->
+<view class="crop-container">
+  <!-- 裁剪区域 -->
+  <view class="crop-area">
+    <canvas
+      type="2d"
+      id="cropCanvas"
+      class="crop-canvas"
+      bindtouchstart="onTouchStart"
+      bindtouchmove="onTouchMove"
+      bindtouchend="onTouchEnd">
+    </canvas>
+
+    <!-- 裁剪框遮罩 -->
+    <view class="crop-mask">
+      <view class="crop-mask-top"></view>
+      <view class="crop-mask-middle">
+        <view class="crop-mask-left"></view>
+        <view class="crop-box">
+          <view class="crop-border-top"></view>
+          <view class="crop-border-right"></view>
+          <view class="crop-border-bottom"></view>
+          <view class="crop-border-left"></view>
+        </view>
+        <view class="crop-mask-right"></view>
+      </view>
+      <view class="crop-mask-bottom"></view>
+    </view>
+  </view>
+
+  <!-- 操作提示 -->
+  <view class="crop-tips">
+    <text>单指拖动移动，双指缩放</text>
+  </view>
+
+  <!-- 缩放控制 -->
+  <view class="crop-controls">
+    <view class="control-item" bindtap="onRotate">
+      <text class="control-icon">🔄</text>
+      <text class="control-label">旋转</text>
+    </view>
+    <view class="control-item" bindtap="onReset">
+      <text class="control-icon">↺</text>
+      <text class="control-label">重置</text>
+    </view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="crop-footer">
+    <button class="footer-btn cancel-btn" bindtap="onCancel">取消</button>
+    <button class="footer-btn confirm-btn" bindtap="onConfirm">完成</button>
+  </view>
+</view>

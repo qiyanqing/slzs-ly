@@ -1,0 +1,416 @@
+<!--pages/recommend/recommend.wxml-->
+<view class="container">
+
+  <!-- ==================== 引导区（无推荐进行中时显示） ==================== -->
+  <block wx:if="{{!recommendPhase}}">
+
+    <!-- 状态1：有完整数据 → 快捷推荐卡片 -->
+    <view class="guide-complete" wx:if="{{pageState === 'complete'}}">
+      <view class="quick-card">
+        <view class="quick-person-row">
+          <picker
+            class="quick-person-picker"
+            mode="selector"
+            range="{{peopleOptions}}"
+            range-key="name"
+            bindchange="onGuidePersonChange">
+            <view class="quick-person">
+              <image class="quick-avatar" src="{{guideInfo.person.avatar || '/images/default-avatar.png'}}" mode="aspectFill" />
+              <text class="quick-person-name">{{guideInfo.person.name}}</text>
+              <text class="picker-arrow">›</text>
+            </view>
+          </picker>
+          <picker
+            class="quick-date-picker"
+            mode="selector"
+            range="{{guidePersonDates}}"
+            range-key="date_type"
+            bindchange="onGuideDateChange"
+            wx:if="{{guidePersonDates && guidePersonDates.length > 1}}">
+            <view class="quick-date-switch">
+              <text>{{guideInfo.dateType}}</text>
+              <text class="picker-arrow">›</text>
+            </view>
+          </picker>
+        </view>
+        <view class="quick-date-info">
+          <text class="quick-date-text">{{guideInfo.dateStr}} · 还有{{guideInfo.daysLeft}}天</text>
+          <view class="quick-days-badge">
+            <text class="days-num">{{guideInfo.daysLeft}}</text>
+            <text class="days-unit">天</text>
+          </view>
+        </view>
+        <view class="quick-tags" wx:if="{{guideInfo.person.tags_like && guideInfo.person.tags_like.length > 0}}">
+          <text class="quick-tags-label">TA喜欢：</text>
+          <text class="quick-tag" wx:for="{{guideInfo.person.tags_like}}" wx:key="*this">{{item}}</text>
+        </view>
+        <view class="quick-budget">
+          <text class="quick-budget-label">心意预算：</text>
+          <view class="quick-budget-options">
+            <view
+              class="quick-budget-tag {{quickBudgetIndex === index ? 'active' : ''}}"
+              wx:for="{{quickBudgetOptions}}"
+              wx:key="label"
+              wx:for-index="index"
+              bindtap="onQuickBudgetSelect"
+              data-index="{{index}}">
+              {{item.label}}
+            </view>
+          </view>
+        </view>
+        <view class="quick-keywords">
+          <textarea
+            class="quick-keywords-input"
+            placeholder="额外的心思：TA喜欢什么、最近有什么想法...（可选）"
+            value="{{quickKeywords}}"
+            bindinput="onQuickKeywordsInput"
+            maxlength="200" />
+        </view>
+        <button class="btn quick-recommend-btn" bindtap="onQuickRecommend">寻觅好礼</button>
+        <view class="quick-custom-link" bindtap="onGoCustomRecommend">
+          <text>或者，专属定制 ›</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 状态2：有人物无日期 -->
+    <view class="guide-has-person" wx:if="{{pageState === 'has_person'}}">
+      <view class="guide-card guide-card-warm">
+        <text class="guide-card-icon">📅</text>
+        <text class="guide-card-title">为{{guideInfo.person.name}}添加小期待</text>
+        <text class="guide-card-desc">记录生日、纪念日等重要日期，将在最佳时机为你寻觅心意</text>
+        <view class="guide-card-actions">
+          <view class="btn btn-primary guide-card-btn" bindtap="onGoAddDate">添加小期待</view>
+          <view class="btn btn-outline guide-card-btn" bindtap="onGoCustomRecommend">专属定制</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 状态3：无数据 -->
+    <view class="guide-empty" wx:if="{{pageState === 'empty'}}">
+      <view class="guide-card guide-card-pink">
+        <text class="guide-card-big-icon">🎁</text>
+        <text class="guide-card-title">开启你的心意之旅</text>
+        <text class="guide-card-desc">记下小牵挂，为你寻觅最合适的心意</text>
+        <view class="guide-card-steps">
+          <view class="guide-step">
+            <view class="guide-step-num">1</view>
+            <text class="guide-step-text">记下小牵挂</text>
+          </view>
+          <view class="guide-step-line"></view>
+          <view class="guide-step">
+            <view class="guide-step-num">2</view>
+            <text class="guide-step-text">记录小期待</text>
+          </view>
+          <view class="guide-step-line"></view>
+          <view class="guide-step">
+            <view class="guide-step-num">3</view>
+            <text class="guide-step-text">寻觅好礼</text>
+          </view>
+        </view>
+        <view class="btn guide-card-btn-lg" bindtap="onGoAddPerson">记下第一个小牵挂</view>
+        <view class="guide-card-divider">
+          <view class="divider-line"></view>
+          <text class="divider-text">或者</text>
+          <view class="divider-line"></view>
+        </view>
+        <view class="btn btn-outline guide-card-btn-lg" bindtap="onGoCustomRecommend">直接专属定制</view>
+      </view>
+    </view>
+  </block>
+
+  <!-- ==================== 加载中 ==================== -->
+  <block wx:if="{{recommendPhase === 'loading' || recommendPhase === 'generating'}}">
+    <view class="loading-page">
+      <view class="loading-icon-wrap">
+        <view class="loading-spinner-lg"></view>
+        <text class="loading-emoji">{{recommendPhase === 'generating' ? '🎁' : '🔍'}}</text>
+      </view>
+      <text class="loading-text-main">{{loadingText}}</text>
+      <text class="loading-text-sub" wx:if="{{recommendPhase === 'generating'}}">正在对比多个品牌和型号</text>
+      <text class="loading-text-sub" wx:else>正在结合TA的信息为你分析</text>
+    </view>
+  </block>
+
+  <!-- ==================== 第1轮：维度标签选择 ==================== -->
+  <block wx:if="{{recommendPhase === 'round1'}}">
+    <view class="round-page">
+      <view class="round-nav">
+        <view class="nav-back" bindtap="onBackToGuide">
+          <text class="nav-back-icon">‹</text>
+          <text class="nav-back-text">返回</text>
+        </view>
+        <text class="nav-title">帮我多了解一点TA</text>
+      </view>
+
+      <view class="round-hint">
+        <text class="round-hint-text">选择你觉得相关的标签，帮助我们更精准推荐（可不选直接下一步）</text>
+      </view>
+
+      <view class="dimension-list">
+        <view class="dimension-group" wx:for="{{dimensions}}" wx:key="id" wx:for-item="dim">
+          <view class="dimension-header">
+            <text class="dimension-title">{{dim.title}}</text>
+            <text class="dimension-desc">{{dim.description}}</text>
+          </view>
+          <view class="dimension-tags">
+            <view
+              class="dim-tag {{(selectedTags[dim.id] || []).indexOf(tag) >= 0 ? 'active' : ''}}"
+              wx:for="{{dim.tags}}"
+              wx:key="*this"
+              wx:for-item="tag"
+              bindtap="onTagSelect"
+              data-dim-id="{{dim.id}}"
+              data-tag="{{tag}}">
+              <text wx:if="{{tag === '自定义'}}" class="tag-custom-icon">+</text>
+              <text>{{tag}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="round-bottom-bar">
+        <view class="btn btn-primary round-next-btn" bindtap="onRound1Next">
+          下一步（深挖细节）›
+        </view>
+        <view class="round-skip" bindtap="generateFinalRecommendations">
+          <text>跳过直接推荐</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- ==================== 第2轮：深挖标签 ==================== -->
+  <block wx:if="{{recommendPhase === 'round2'}}">
+    <view class="round-page">
+      <view class="round-nav">
+        <view class="nav-back" bindtap="onBackToRound1">
+          <text class="nav-back-icon">‹</text>
+          <text class="nav-back-text">上一步</text>
+        </view>
+        <text class="nav-title">再深入一点点</text>
+      </view>
+
+      <view class="round-hint">
+        <text class="round-hint-text">根据你刚才的选择，还有几个小问题</text>
+      </view>
+
+      <view class="dimension-list">
+        <view class="dimension-group" wx:for="{{deepDimensions}}" wx:key="id" wx:for-item="dim">
+          <view class="dimension-header">
+            <text class="dimension-title">{{dim.title}}</text>
+            <text class="dimension-desc" wx:if="{{dim.description}}">{{dim.description}}</text>
+          </view>
+          <view class="dimension-tags">
+            <view
+              class="dim-tag {{(deepSelectedTags[dim.id] || []).indexOf(tag) >= 0 ? 'active' : ''}}"
+              wx:for="{{dim.tags}}"
+              wx:key="*this"
+              wx:for-item="tag"
+              bindtap="onDeepTagSelect"
+              data-dim-id="{{dim.id}}"
+              data-tag="{{tag}}">
+              <text wx:if="{{tag === '自定义'}}" class="tag-custom-icon">+</text>
+              <text>{{tag}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="round-bottom-bar">
+        <view class="btn btn-primary round-next-btn" bindtap="onRound2Next">
+          下一步（审核总结）›
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- ==================== 第3轮：总结审核 ==================== -->
+  <block wx:if="{{recommendPhase === 'round3'}}">
+    <view class="round-page">
+      <view class="round-nav">
+        <view class="nav-back" bindtap="onBackToRound2">
+          <text class="nav-back-icon">‹</text>
+          <text class="nav-back-text">上一步</text>
+        </view>
+        <text class="nav-title">我理解的送礼画像</text>
+      </view>
+
+      <view class="summary-card" wx:if="{{summary}}">
+        <view class="summary-profile">
+          <text class="summary-profile-text">{{summary.personProfile}}</text>
+        </view>
+
+        <view class="summary-insights" wx:if="{{summary.insights && summary.insights.length > 0}}">
+          <text class="summary-section-title">关键洞察</text>
+          <view class="insight-item" wx:for="{{summary.insights}}" wx:key="index">
+            <view class="insight-dot"></view>
+            <view class="insight-content">
+              <text class="insight-text">{{item.text}}</text>
+              <text class="insight-why">{{item.why}}</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="summary-keywords" wx:if="{{summary.keywords && summary.keywords.length > 0}}">
+          <text class="summary-section-title">推荐关键词</text>
+          <view class="summary-keyword-list">
+            <text class="summary-keyword-tag" wx:for="{{summary.keywords}}" wx:key="*this">{{item}}</text>
+          </view>
+        </view>
+
+        <view class="summary-style" wx:if="{{summary.giftStyle}}">
+          <text class="summary-section-title">推荐风格</text>
+          <text class="summary-style-text">{{summary.giftStyle}}</text>
+        </view>
+      </view>
+
+      <view class="summary-card" wx:if="{{!summary}}">
+        <view class="summary-profile">
+          <text class="summary-profile-text">信息已收集完毕，让我们开始为你推荐吧！</text>
+        </view>
+      </view>
+
+      <view class="round-bottom-bar">
+        <view class="btn btn-outline round-back-btn" bindtap="onRound3Back">
+          ✏️ 补充修改
+        </view>
+        <view class="btn btn-primary round-next-btn" bindtap="onRound3Confirm">
+          🎁 开始推荐
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- ==================== 推荐结果 ==================== -->
+  <block wx:if="{{recommendPhase === 'results'}}">
+    <view class="results-page">
+      <view class="results-nav">
+        <view class="nav-back" bindtap="onBackToGuide">
+          <text class="nav-back-icon">‹</text>
+          <text class="nav-back-text">返回</text>
+        </view>
+        <text class="nav-title">为你精心挑选</text>
+      </view>
+
+      <view class="category-list">
+        <view
+          class="category-card card {{expandedCategory === index ? 'expanded' : ''}}"
+          wx:for="{{categories}}"
+          wx:key="name"
+          wx:for-index="index">
+
+          <!-- 品类卡片头部 -->
+          <view class="category-header" bindtap="onCategoryToggle" data-index="{{index}}">
+            <view class="category-header-left">
+              <text class="category-emoji">{{item.emoji}}</text>
+              <view class="category-title-wrap">
+                <text class="category-name">{{item.name}}</text>
+                <text class="category-theme">{{item.theme}}</text>
+              </view>
+            </view>
+            <view class="category-header-right">
+              <text class="category-arrow {{expandedCategory === index ? 'up' : ''}}">›</text>
+            </view>
+          </view>
+
+          <!-- 品类理由（始终显示） -->
+          <view class="category-reason">
+            <text class="category-reason-text">{{item.reason}}</text>
+          </view>
+
+          <!-- 展开：品牌对比 -->
+          <view class="category-expand" wx:if="{{expandedCategory === index}}">
+            <!-- 品牌对比表 -->
+            <view class="comparison-table">
+              <view class="comparison-header-row">
+                <text class="comparison-col col-brand">品牌/型号</text>
+                <text class="comparison-col col-price">价格</text>
+                <text class="comparison-col col-pros">优点</text>
+                <text class="comparison-col col-cons">缺点</text>
+              </view>
+              <view
+                class="comparison-row {{product.recommend ? 'recommended' : ''}}"
+                wx:for="{{item.products}}"
+                wx:key="model"
+                wx:for-item="product">
+                <view class="comparison-col col-brand">
+                  <text wx:if="{{product.recommend}}" class="recommend-badge">最佳</text>
+                  <text class="product-brand">{{product.brand}}</text>
+                  <text class="product-model">{{product.model}}</text>
+                </view>
+                <text class="comparison-col col-price">{{product.priceRange}}</text>
+                <view class="comparison-col col-pros">
+                  <text class="pros-item" wx:for="{{product.pros}}" wx:key="*this" wx:for-item="pro">✓ {{pro}}</text>
+                </view>
+                <view class="comparison-col col-cons">
+                  <text class="cons-item" wx:for="{{product.cons}}" wx:key="*this" wx:for-item="con">✗ {{con}}</text>
+                </view>
+              </view>
+            </view>
+
+            <!-- 最终推荐 -->
+            <view class="final-pick" wx:if="{{item.finalPick}}">
+              <view class="final-pick-header">
+                <text class="final-pick-badge">最终推荐</text>
+              </view>
+              <text class="final-pick-product">{{item.finalPick.brand}} {{item.finalPick.model}}</text>
+              <text class="final-pick-reason">{{item.finalPick.reason}}</text>
+            </view>
+
+            <!-- 搜索关键词 -->
+            <view class="search-keywords" wx:if="{{item.searchKeywords && item.searchKeywords.length > 0}}">
+              <text class="search-keywords-title">去电商搜索</text>
+              <view class="search-keyword-list">
+                <view
+                  class="search-keyword-btn"
+                  wx:for="{{item.searchKeywords}}"
+                  wx:key="*this"
+                  wx:for-item="kw"
+                  bindtap="onCopyKeyword"
+                  data-keyword="{{kw}}">
+                  📋 {{kw}}
+                </view>
+              </view>
+              <view class="search-platform-btns">
+                <view class="platform-btn jd" bindtap="onCopyForJD" data-keyword="{{item.searchKeywords[0]}}">
+                  复制去京东
+                </view>
+                <view class="platform-btn taobao" bindtap="onCopyForTaobao" data-keyword="{{item.searchKeywords[0]}}">
+                  复制去淘宝
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="results-footer">
+        <view class="btn btn-primary results-retry-btn" bindtap="generateFinalRecommendations">
+          换一批推荐
+        </view>
+      </view>
+    </view>
+  </block>
+
+</view>
+
+<!-- 自定义标签弹窗 -->
+<view class="context-modal-mask" wx:if="{{showCustomTagModal}}" bindtap="onCustomTagCancel"></view>
+<view class="context-modal" wx:if="{{showCustomTagModal}}">
+  <view class="context-modal-header">
+    <text class="context-modal-title">自定义标签</text>
+    <text class="context-modal-close" bindtap="onCustomTagCancel">✕</text>
+  </view>
+  <textarea
+    class="context-modal-input"
+    placeholder="输入你想补充的内容..."
+    value="{{customTagText}}"
+    bindinput="onCustomTagInput"
+    maxlength="50"
+    auto-focus />
+  <view class="context-modal-footer">
+    <view class="context-modal-btn cancel" bindtap="onCustomTagCancel">取消</view>
+    <view class="context-modal-btn confirm" bindtap="onCustomTagConfirm">添加</view>
+  </view>
+</view>

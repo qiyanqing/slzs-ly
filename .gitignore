@@ -1,0 +1,18 @@
+# 依赖
+node_modules/
+
+# 测试脚本
+test-*.js
+
+# 未命名文件夹
+未命名文件夹/
+
+# 环境配置（含密钥）
+.claude/
+
+# 系统文件
+.DS_Store
+*.log
+
+# 微信开发者工具
+miniprogram_npm/

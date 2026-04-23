@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "week-calendar": "/components/week-calendar/week-calendar",
+    "action-sheet-popup": "/components/action-sheet-popup/action-sheet-popup"
+  },
+  "navigationBarTitleText": "礼遇"
+}

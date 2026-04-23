@@ -1,0 +1,251 @@
+<!--pages/person-edit/person-edit.wxml-->
+<view class="container">
+  <!-- 基本信息 -->
+  <view class="section-title">基本信息</view>
+
+  <!-- 头像上传 -->
+  <view class="form-group avatar-group">
+    <text class="form-label">头像</text>
+    <view class="avatar-upload" bindtap="onChooseAvatar">
+      <image
+        class="avatar-preview"
+        src="{{formData.avatar || '/images/default-avatar.png'}}"
+        mode="aspectFill" />
+      <view class="avatar-tip">点击上传头像</view>
+    </view>
+  </view>
+
+  <view class="form-group">
+    <text class="form-label">姓名 *</text>
+    <input
+      class="form-input"
+      placeholder="给TA起个好听的名字"
+      value="{{formData.name}}"
+      bindinput="onNameInput" />
+  </view>
+
+  <view class="form-group">
+    <text class="form-label">羁绊 *</text>
+    <view class="relationship-tags">
+      <view
+        class="relationship-tag {{formData.relationship === item ? 'active' : ''}}"
+        wx:for="{{relationshipTags}}"
+        wx:key="*this"
+        bindtap="onRelationshipTagTap"
+        data-relationship="{{item}}">
+        {{item}}
+      </view>
+    </view>
+    <input
+      class="relationship-input"
+      placeholder="或输入其他关系"
+      value="{{customRelationship}}"
+      bindinput="onCustomRelationshipInput"
+      bindconfirm="onConfirmCustomRelationship" />
+  </view>
+
+  <view class="form-group">
+    <text class="form-label">TA是 *</text>
+    <radio-group class="form-radio" bindchange="onGenderChange">
+      <label class="radio-item" wx:for="{{genderOptions}}" wx:key="value">
+        <radio value="{{item.value}}" checked="{{formData.gender === item.value}}" />
+        <text>{{item.label}}</text>
+      </label>
+    </radio-group>
+  </view>
+
+  <!-- 偏好标签 -->
+  <view class="section-title">TA的喜好</view>
+
+  <view class="tags-section">
+    <view class="tags-header">
+      <text class="tags-title">TA喜欢</text>
+      <text class="tags-subtitle">帮助推荐更合适的心意</text>
+    </view>
+
+    <view class="tag-list">
+      <view
+        class="tag-item {{activeLikeTags[item] ? 'active' : ''}}"
+        wx:for="{{allTags}}"
+        wx:key="*this"
+        bindtap="onLikeTagToggle"
+        data-tag="{{item}}">
+        {{item}}
+      </view>
+    </view>
+
+    <view class="custom-tag">
+      <input
+        class="custom-input"
+        placeholder="+ 添加TA喜欢的"
+        value="{{customLikeTag}}"
+        bindinput="onCustomLikeInput"
+        bindconfirm="onAddCustomLikeTag" />
+    </view>
+  </view>
+
+  <view class="tags-section">
+    <view class="tags-header">
+      <text class="tags-title">TA介意</text>
+      <text class="tags-subtitle">帮助避开不适合的选择</text>
+    </view>
+
+    <view class="tag-list">
+      <view
+        class="tag-item tag-dislike {{activeDislikeTags[item] ? 'active' : ''}}"
+        wx:for="{{dislikeTagOptions}}"
+        wx:key="*this"
+        bindtap="onDislikeTagToggle"
+        data-tag="{{item}}">
+        {{item}}
+      </view>
+    </view>
+
+    <view class="custom-tag">
+      <input
+        class="custom-input"
+        placeholder="+ 添加TA介意的"
+        value="{{customDislikeTag}}"
+        bindinput="onCustomDislikeInput"
+        bindconfirm="onAddCustomDislikeTag" />
+    </view>
+  </view>
+
+  <!-- 重要日期 -->
+  <view class="section-title-bar">
+    <text class="section-title">时光印记</text>
+    <view class="add-date-btn" bindtap="onAddDate">
+      <text>+ 添加</text>
+    </view>
+  </view>
+
+  <view class="date-list" wx:if="{{dateList.length > 0}}">
+    <view
+      class="date-item"
+      wx:for="{{dateList}}"
+      wx:key="index">
+      <view class="date-left">
+        <text class="date-icon">{{item.date_type === '生日' ? '🎂' : item.date_type === '纪念日' ? '💝' : '🎉'}}</text>
+        <view class="date-info">
+          <text class="date-type">{{item.date_type}}{{item.is_lunar ? '(农历)' : ''}}</text>
+          <text class="date-value">{{item.dateStr}}</text>
+        </view>
+      </view>
+      <view class="date-actions">
+        <text class="action-text" bindtap="onEditDate" data-index="{{index}}">编辑</text>
+        <text class="action-text delete" bindtap="onDeleteDate" data-index="{{index}}">删除</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-dates" wx:else>
+    <text class="empty-text">还没有添加小期待，点击上方"添加"按钮</text>
+  </view>
+
+  <!-- 底部占位 -->
+  <view class="bottom-placeholder"></view>
+
+  <!-- 底部操作按钮 -->
+  <view class="bottom-actions">
+    <button class="save-btn" bindtap="onComplete">保存</button>
+    <button class="delete-btn" wx:if="{{personId}}" bindtap="onDeletePerson">删除</button>
+  </view>
+</view>
+
+<!-- 添加/编辑日期弹窗 -->
+<view class="date-modal" wx:if="{{showDateModal}}">
+  <view class="modal-mask" bindtap="onCloseDateModal"></view>
+  <view class="modal-content">
+    <view class="modal-header">
+      <text class="modal-title">{{editingDateIndex >= 0 ? '编辑' : '添加'}}小期待</text>
+      <view class="modal-close" bindtap="onCloseDateModal">×</view>
+    </view>
+
+    <view class="modal-body">
+      <view class="modal-group">
+        <text class="modal-label">日期类型</text>
+        <view class="date-type-tags">
+          <view
+            class="date-type-tag {{tempDate.date_type === item ? 'active' : ''}}"
+            wx:for="{{dateTypeOptions}}"
+            wx:key="*this"
+            bindtap="onDateTypeTagTap"
+            data-type="{{item}}">
+            {{item}}
+          </view>
+        </view>
+        <input
+          class="custom-date-type-input"
+          placeholder="或输入自定义类型"
+          value="{{customDateType}}"
+          bindinput="onCustomDateTypeInput"
+          bindconfirm="onConfirmCustomDateType" />
+      </view>
+
+      <view class="modal-group">
+        <text class="modal-label">选择日期</text>
+        <picker
+          mode="date"
+          value="{{tempDate.date_value}}"
+          bindchange="onDateValueChange">
+          <view class="modal-picker">{{tempDate.date_value || '请选择'}}</view>
+        </picker>
+      </view>
+
+      <view class="modal-group">
+        <text class="modal-label">日历类型</text>
+        <view class="calendar-type-selector">
+          <view
+            class="calendar-type-item {{!tempDate.is_lunar ? 'active' : ''}}"
+            bindtap="onDateLunarChange"
+            data-type="solar">
+            阳历
+          </view>
+          <view
+            class="calendar-type-item {{tempDate.is_lunar ? 'active' : ''}}"
+            bindtap="onDateLunarChange"
+            data-type="lunar">
+            农历
+          </view>
+        </view>
+      </view>
+
+      <view class="modal-group" bindtap="onShowReminderSettings">
+        <text class="modal-label">提醒设置</text>
+        <view class="modal-picker">
+          {{tempDate.reminder_days && tempDate.reminder_days.length > 0 ? tempDate.reminder_days.length + ' 个提醒点' : '点击设置'}}
+          <text class="picker-arrow">›</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="modal-footer">
+      <button class="modal-btn cancel-btn" bindtap="onCloseDateModal">取消</button>
+      <button class="modal-btn confirm-btn" bindtap="onConfirmDate">确定</button>
+    </view>
+  </view>
+</view>
+
+<!-- 提醒设置弹窗 -->
+<view class="reminder-modal" wx:if="{{showReminderModal}}">
+  <view class="modal-mask" bindtap="onCloseReminderModal"></view>
+  <view class="modal-content small">
+    <view class="modal-header">
+      <text class="modal-title">设置提醒时间点</text>
+      <view class="modal-close" bindtap="onCloseReminderModal">×</view>
+    </view>
+
+    <view class="modal-body">
+      <checkbox-group bindchange="onReminderChange">
+        <label class="reminder-item" wx:for="{{reminderOptions}}" wx:key="*this">
+          <checkbox value="{{item.value}}" checked="{{tempDate.reminder_days ? tempDate.reminder_days.includes(item.value) : false}}" />
+          <text>提前 {{item.label}}</text>
+        </label>
+      </checkbox-group>
+    </view>
+
+    <view class="modal-footer">
+      <button class="modal-btn full-btn" bindtap="onCloseReminderModal">完成</button>
+    </view>
+  </view>
+</view>

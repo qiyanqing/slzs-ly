@@ -1,0 +1,12 @@
+{
+  "name": "generate-png-icons",
+  "version": "1.0.0",
+  "description": "生成PNG图标",
+  "main": "convert-svg-to-png.js",
+  "scripts": {
+    "start": "node convert-svg-to-png.js"
+  },
+  "dependencies": {
+    "sharp": "^0.33.0"
+  }
+}

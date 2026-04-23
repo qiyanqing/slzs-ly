@@ -1,0 +1,182 @@
+/* pages/detail/detail.wxss */
+
+.container {
+  padding: 20rpx;
+  padding-bottom: 150rpx;
+}
+
+/* 商品图片 */
+.image-section {
+  margin-bottom: 30rpx;
+  position: relative;
+}
+
+.product-image {
+  width: 100%;
+  height: 500rpx;
+  border-radius: 24rpx;
+  background-color: #F5EDE4;
+  box-shadow: 0 4rpx 16rpx rgba(180, 140, 100, 0.08),
+              0 8rpx 32rpx rgba(180, 140, 100, 0.06);
+}
+
+/* 商品信息 */
+.info-section {
+  margin-bottom: 30rpx;
+  background-color: white;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  box-shadow: 0 2rpx 8rpx rgba(180, 140, 100, 0.05),
+              0 6rpx 20rpx rgba(180, 140, 100, 0.06);
+  border: 1rpx solid rgba(232, 168, 124, 0.06);
+}
+
+.product-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+}
+
+.product-name {
+  flex: 1;
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #3D3029;
+  line-height: 1.5;
+}
+
+.product-price {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #E8836B;
+  margin-left: 20rpx;
+}
+
+.product-meta {
+  display: flex;
+  gap: 20rpx;
+}
+
+.product-platform {
+  font-size: 24rpx;
+  color: #A39589;
+}
+
+/* 推荐理由 */
+.reason-section {
+  margin-bottom: 30rpx;
+  background: linear-gradient(135deg, #FFF8F0, #FFF5ED);
+  border-radius: 24rpx;
+  padding: 28rpx;
+  border-left: 6rpx solid #E8836B;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2rpx 8rpx rgba(232, 131, 107, 0.06);
+}
+
+.reason-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 60rpx;
+  height: 60rpx;
+  background: radial-gradient(circle at top right, rgba(232, 131, 107, 0.06) 0%, transparent 70%);
+}
+
+.reason-text {
+  font-size: 28rpx;
+  color: #6B5D52;
+  line-height: 1.8;
+}
+
+/* 送礼对象 */
+.recipient-section {
+  margin-bottom: 30rpx;
+  background-color: white;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  box-shadow: 0 2rpx 8rpx rgba(180, 140, 100, 0.05),
+              0 6rpx 20rpx rgba(180, 140, 100, 0.06);
+  border: 1rpx solid rgba(232, 168, 124, 0.06);
+}
+
+.recipient-info {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.recipient-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background-color: #F5EDE4;
+  border: 3rpx solid rgba(232, 168, 124, 0.15);
+  box-shadow: 0 2rpx 8rpx rgba(180, 140, 100, 0.08);
+}
+
+.recipient-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #3D3029;
+}
+
+.recipient-relationship {
+  margin-left: 16rpx;
+  padding: 6rpx 16rpx;
+  background-color: #F5EDE4;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  color: #6B5D52;
+}
+
+/* 场景 */
+.occasion-section {
+  margin-bottom: 30rpx;
+}
+
+.occasion-text {
+  font-size: 28rpx;
+  color: #6B5D52;
+}
+
+/* 底部按钮 */
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24rpx 32rpx;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+  background-color: #FFFDF9;
+  box-shadow: 0 -4rpx 20rpx rgba(180, 140, 100, 0.08),
+              0 -1rpx 0 rgba(232, 168, 124, 0.06);
+  display: flex;
+  gap: 20rpx;
+}
+
+.footer .btn {
+  flex: 1;
+  height: 96rpx;
+  line-height: 96rpx;
+  font-size: 32rpx;
+}
+
+.share-btn {
+  background-color: #F5EDE4;
+  color: #6B5D52;
+  box-shadow: 0 2rpx 8rpx rgba(180, 140, 100, 0.06);
+}
+
+.buy-btn {
+  background: linear-gradient(135deg, #E8836B, #E8A87C);
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 6rpx 24rpx rgba(232, 131, 107, 0.25);
+}
+
+.buy-btn:active {
+  box-shadow: 0 2rpx 8rpx rgba(232, 131, 107, 0.15);
+}

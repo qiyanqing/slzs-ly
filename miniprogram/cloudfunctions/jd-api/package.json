@@ -1,0 +1,14 @@
+{
+  "name": "jd-api",
+  "version": "1.0.0",
+  "description": "京东API对接云函数",
+  "main": "index.js",
+  "cloudfunctionConfig": {
+    "memorySize": 256,
+    "timeout": 15
+  },
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3",
+    "axios": "^1.6.0"
+  }
+}

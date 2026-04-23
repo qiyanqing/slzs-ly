@@ -1,0 +1,48 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/login/login",
+    "pages/people/people",
+    "pages/person-edit/person-edit",
+    "pages/crop-image/crop-image",
+    "pages/recommend/recommend",
+    "pages/detail/detail",
+    "pages/webview/webview",
+    "pages/recommend-custom/recommend-custom"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#E8836B",
+    "navigationBarTitleText": "礼遇",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#FFF8F0"
+  },
+  "tabBar": {
+    "color": "#A39589",
+    "selectedColor": "#E8836B",
+    "backgroundColor": "#FFFDF9",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "时光",
+        "iconPath": "images/tab-home.png",
+        "selectedIconPath": "images/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/people/people",
+        "text": "小牵挂",
+        "iconPath": "images/tab-people.png",
+        "selectedIconPath": "images/tab-people-active.png"
+      },
+      {
+        "pagePath": "pages/recommend/recommend",
+        "text": "灵感",
+        "iconPath": "images/tab-gift.png",
+        "selectedIconPath": "images/tab-gift-active.png"
+      }
+    ]
+  },
+  "cloud": true,
+  "sitemapLocation": "sitemap.json"
+}

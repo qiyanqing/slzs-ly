@@ -1,0 +1,549 @@
+/**app.wxss**/
+
+/* ==================== 色彩系统 ==================== */
+page {
+  /* 定义页面变量 */
+  --color-primary: #E8836B;
+  --color-primary-light: #FFF0E8;
+  --color-primary-dark: #D06B50;
+  --color-secondary: #E8A87C;
+  --color-success: #7EBF8E;
+  --color-info: #7FAFCF;
+  --color-warning: #E8C170;
+  --color-error: #D4726A;
+
+  --color-title: #3D3029;
+  --color-text: #6B5D52;
+  --color-text-light: #A39589;
+  --color-border: #E8DFD5;
+  --color-bg: #FFF8F0;
+
+  /* 手账风格变量 */
+  --color-cream: #FFF8F0;
+  --color-warm-white: #FFFDF9;
+  --color-sand: #F5EDE4;
+  --color-warm-shadow: rgba(180, 140, 100, 0.08);
+  --color-warm-shadow-lg: rgba(180, 140, 100, 0.12);
+  --color-gradient-start: #E8836B;
+  --color-gradient-end: #E8A87C;
+
+  /* 纸张纹理色 */
+  --color-paper: #FFFCF7;
+  --color-paper-line: rgba(232, 168, 124, 0.06);
+  --color-tape: rgba(232, 131, 107, 0.12);
+
+  background-color: var(--color-bg);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+}
+
+/* ==================== 通用样式 ==================== */
+.container {
+  padding: 24rpx;
+}
+
+/* ==================== 按钮样式 ==================== */
+.btn {
+  background: linear-gradient(135deg, var(--color-gradient-start), var(--color-gradient-end));
+  color: white;
+  border-radius: 48rpx;
+  font-size: 32rpx;
+  padding: 20rpx 48rpx;
+  border: none;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: 0 4rpx 16rpx rgba(232, 131, 107, 0.25),
+              0 2rpx 4rpx rgba(232, 131, 107, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn:active {
+  transform: scale(0.96) translateY(2rpx);
+  box-shadow: 0 2rpx 8rpx rgba(232, 131, 107, 0.2);
+}
+
+.btn-outline {
+  background-color: transparent;
+  border: 2rpx solid var(--color-primary);
+  color: var(--color-primary);
+  box-shadow: none;
+}
+
+.btn-small {
+  font-size: 26rpx;
+  padding: 16rpx 32rpx;
+}
+
+.btn-large {
+  font-size: 34rpx;
+  padding: 24rpx 56rpx;
+}
+
+/* 次要按钮 */
+.btn-secondary {
+  background-color: var(--color-secondary);
+}
+
+/* 成功按钮 */
+.btn-success {
+  background-color: var(--color-success);
+}
+
+/* ==================== 卡片样式 ==================== */
+.card {
+  background-color: var(--color-warm-white);
+  border-radius: 24rpx;
+  padding: 24rpx;
+  box-shadow: 0 2rpx 8rpx rgba(180, 140, 100, 0.06),
+              0 8rpx 24rpx rgba(180, 140, 100, 0.08);
+  border: 1rpx solid rgba(232, 168, 124, 0.08);
+  margin-bottom: 20rpx;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.card-compact {
+  padding: 16rpx;
+}
+
+.card-gradient {
+  background: linear-gradient(135deg, var(--color-primary-light) 0%, #FFE0CC 100%);
+}
+
+.card-urgent {
+  background-color: #FFF5F0;
+  border: 1rpx solid #F5D5C8;
+}
+
+/* ==================== 文字层级 ==================== */
+.text-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: var(--color-title);
+  line-height: 1.4;
+}
+
+.text-subtitle {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--color-title);
+  line-height: 1.4;
+}
+
+.text-body {
+  font-size: 28rpx;
+  font-weight: 400;
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+.text-caption {
+  font-size: 24rpx;
+  font-weight: 400;
+  color: var(--color-text-light);
+  line-height: 1.5;
+}
+
+.text-hint {
+  font-size: 22rpx;
+  font-weight: 400;
+  color: var(--color-text-light);
+  line-height: 1.4;
+}
+
+.section-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  margin: 30rpx 0 20rpx;
+  color: var(--color-title);
+}
+
+/* ==================== 布局工具类 ==================== */
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flex-start {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.flex-end {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==================== 标签样式 ==================== */
+.tag {
+  display: inline-block;
+  padding: 10rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  margin-right: 10rpx;
+  margin-bottom: 10rpx;
+  transition: all 0.25s ease;
+}
+
+.tag-default {
+  background-color: var(--color-sand);
+  color: var(--color-text);
+}
+
+.tag-primary {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.tag-active {
+  background-color: var(--color-primary);
+  color: white;
+  box-shadow: 0 2rpx 8rpx rgba(232, 131, 107, 0.2);
+}
+
+.tag-success {
+  background-color: #F0F7F0;
+  color: var(--color-success);
+}
+
+.tag-warning {
+  background-color: #FFF8F0;
+  color: var(--color-warning);
+}
+
+.tag-error {
+  background-color: #FFF5F0;
+  color: var(--color-error);
+}
+
+.tag-info {
+  background-color: #F0F5FA;
+  color: var(--color-info);
+}
+
+/* ==================== 加载状态 ==================== */
+.loading {
+  text-align: center;
+  padding: 100rpx 0;
+  color: var(--color-text-light);
+}
+
+.loading-icon {
+  display: inline-block;
+  width: 40rpx;
+  height: 40rpx;
+  border: 4rpx solid var(--color-primary);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ==================== 空状态 ==================== */
+.empty {
+  text-align: center;
+  padding: 100rpx 0;
+  color: var(--color-text-light);
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: var(--color-text-light);
+}
+
+.empty-hint {
+  font-size: 24rpx;
+  color: var(--color-text-light);
+  margin-top: 8rpx;
+}
+
+/* ==================== 动画效果 ==================== */
+
+/* 淡入（增强） */
+.fade-in {
+  animation: fadeIn 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 滑入（增强） */
+.slide-up {
+  animation: slideUp 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 缩放（增强） */
+.scale-in {
+  animation: scaleIn 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 交错动画 - 页面元素依次出现 */
+.stagger-1 { animation: staggerReveal 0.6s 0.05s both cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.stagger-2 { animation: staggerReveal 0.6s 0.12s both cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.stagger-3 { animation: staggerReveal 0.6s 0.20s both cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.stagger-4 { animation: staggerReveal 0.6s 0.28s both cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.stagger-5 { animation: staggerReveal 0.6s 0.36s both cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+
+@keyframes staggerReveal {
+  from {
+    opacity: 0;
+    transform: translateY(24rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 脉动效果 */
+.pulse {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(232, 131, 107, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 12rpx rgba(232, 131, 107, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(232, 131, 107, 0);
+  }
+}
+
+/* 温柔弹跳 */
+.bounce-in {
+  animation: bounceIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 闪烁加载 */
+.shimmer {
+  background: linear-gradient(90deg,
+    var(--color-sand) 25%,
+    #EDE5DA 37%,
+    var(--color-sand) 63%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* 浮动 */
+.float {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10rpx); }
+}
+
+/* 按钮点击反馈 */
+.btn-press {
+  transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.btn-press:active {
+  transform: scale(0.96);
+  opacity: 0.85;
+}
+
+/* ==================== 装饰元素 ==================== */
+
+/* 和纸胶带分割线 */
+.washi-divider {
+  position: relative;
+  height: 8rpx;
+  margin: 32rpx -24rpx;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 4rpx,
+    var(--color-tape) 4rpx,
+    var(--color-tape) 8rpx
+  );
+  border-radius: 2rpx;
+  opacity: 0.8;
+}
+
+/* 虚线分割 */
+.dashed-divider {
+  border: none;
+  border-top: 2rpx dashed var(--color-border);
+  margin: 24rpx 0;
+}
+
+/* 装饰角标 */
+.corner-deco {
+  position: relative;
+}
+
+.corner-deco::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 40rpx;
+  height: 40rpx;
+  background: linear-gradient(135deg, transparent 50%, rgba(232, 131, 107, 0.08) 50%);
+  border-radius: 0 24rpx 0 0;
+}
+
+/* 纸张纹理效果 */
+.paper-texture {
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(232, 168, 124, 0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 50%, rgba(232, 131, 107, 0.02) 0%, transparent 50%);
+}
+
+/* ==================== 状态颜色 ==================== */
+.text-primary {
+  color: var(--color-primary);
+}
+
+.text-secondary {
+  color: var(--color-secondary);
+}
+
+.text-success {
+  color: var(--color-success);
+}
+
+.text-warning {
+  color: var(--color-warning);
+}
+
+.text-error {
+  color: var(--color-error);
+}
+
+.text-info {
+  color: var(--color-info);
+}
+
+/* ==================== 背景颜色 ==================== */
+.bg-primary {
+  background-color: var(--color-primary);
+}
+
+.bg-primary-light {
+  background-color: var(--color-primary-light);
+}
+
+.bg-secondary {
+  background-color: var(--color-secondary);
+}
+
+.bg-success {
+  background-color: var(--color-success);
+}
+
+.bg-warning {
+  background-color: var(--color-warning);
+}
+
+.bg-error {
+  background-color: var(--color-error);
+}
+
+.bg-info {
+  background-color: var(--color-info);
+}
+
+.bg-gray {
+  background-color: var(--color-sand);
+}
+
+/* ==================== 间距工具类 ==================== */
+.mt-xs { margin-top: 8rpx; }
+.mt-sm { margin-top: 16rpx; }
+.mt-md { margin-top: 24rpx; }
+.mt-lg { margin-top: 32rpx; }
+.mt-xl { margin-top: 48rpx; }
+
+.mb-xs { margin-bottom: 8rpx; }
+.mb-sm { margin-bottom: 16rpx; }
+.mb-md { margin-bottom: 24rpx; }
+.mb-lg { margin-bottom: 32rpx; }
+.mb-xl { margin-bottom: 48rpx; }
+
+.ml-xs { margin-left: 8rpx; }
+.ml-sm { margin-left: 16rpx; }
+.ml-md { margin-left: 24rpx; }
+.ml-lg { margin-left: 32rpx; }
+
+.mr-xs { margin-right: 8rpx; }
+.mr-sm { margin-right: 16rpx; }
+.mr-md { margin-right: 24rpx; }
+.mr-lg { margin-right: 32rpx; }
+
+.p-xs { padding: 8rpx; }
+.p-sm { padding: 16rpx; }
+.p-md { padding: 24rpx; }
+.p-lg { padding: 32rpx; }
+.p-xl { padding: 48rpx; }

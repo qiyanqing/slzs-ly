@@ -1,0 +1,58 @@
+<!--components/stepper-form/stepper-form.wxml-->
+<view class="stepper-form">
+  <!-- 步骤指示器 -->
+  <view class="step-indicator">
+    <view
+      class="step-item"
+      wx:for="{{steps}}"
+      wx:key="index">
+      <view class="step-number {{index <= currentStep ? 'active' : ''}} {{index < currentStep ? 'completed' : ''}}">
+        <text wx:if="{{index < currentStep}}">✓</text>
+        <text wx:else>{{index + 1}}</text>
+      </view>
+      <view class="step-line {{index < currentStep ? 'active' : ''}}" wx:if="{{index < steps.length - 1}}"></view>
+      <text class="step-label {{index <= currentStep ? 'active' : ''}}">{{item.title}}</text>
+    </view>
+  </view>
+
+  <!-- 步骤内容 -->
+  <view class="step-content">
+    <view wx:if="{{currentStep === 0}}">
+      <slot name="step-0"></slot>
+    </view>
+    <view wx:if="{{currentStep === 1}}">
+      <slot name="step-1"></slot>
+    </view>
+    <view wx:if="{{currentStep === 2}}">
+      <slot name="step-2"></slot>
+    </view>
+    <view wx:if="{{currentStep === 3}}">
+      <slot name="step-3"></slot>
+    </view>
+    <view wx:if="{{currentStep === 4}}">
+      <slot name="step-4"></slot>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="step-actions">
+    <button
+      class="action-btn prev-btn"
+      wx:if="{{currentStep > 0}}"
+      bindtap="onPrev">
+      上一步
+    </button>
+    <button
+      class="action-btn next-btn"
+      wx:if="{{currentStep < steps.length - 1}}"
+      bindtap="onNext">
+      下一步
+    </button>
+    <button
+      class="action-btn complete-btn"
+      wx:if="{{currentStep === steps.length - 1}}"
+      bindtap="onComplete">
+      完成
+    </button>
+  </view>
+</view>

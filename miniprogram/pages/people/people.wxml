@@ -1,0 +1,54 @@
+<!--pages/people/people.wxml-->
+<view class="container">
+  <!-- 头部 -->
+  <view class="header">
+    <text class="header-title">小牵挂</text>
+    <view class="header-right">
+      <text class="count">共{{peopleList.length}}人</text>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:if="{{peopleList.length === 0 && !loading}}">
+    <text class="empty-icon">👥</text>
+    <text class="empty-text">{{emptyText}}</text>
+    <text class="empty-hint">点击下方按钮记下TA</text>
+  </view>
+
+  <!-- 人物列表 -->
+  <view class="people-list" wx:else>
+    <view
+      class="person-item card"
+      wx:for="{{peopleList}}"
+      wx:key="_id"
+      bindtap="onPersonClick"
+      data-id="{{item._id}}">
+      <view class="person-left">
+        <image class="person-avatar" src="{{item.avatar || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+        <view class="person-info">
+          <text class="person-name">{{item.name}}</text>
+          <view class="person-tags">
+            <text class="tag tag-small">{{item.relationship}}</text>
+            <text class="tag tag-small" wx:if="{{item.age}}">{{item.age}}岁</text>
+          </view>
+        </view>
+      </view>
+      <view class="person-right">
+        <text class="date-count">{{item.dateCount || 0}}个心意时刻</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部添加按钮 -->
+  <view class="footer-btn" wx:if="{{!loading}}">
+    <button class="btn add-btn" bindtap="onAddPerson">
+      + 记下TA
+    </button>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading" wx:if="{{loading}}">
+    加载中...
+  </view>
+</view>
